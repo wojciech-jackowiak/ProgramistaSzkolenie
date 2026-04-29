@@ -28,6 +28,19 @@ function Dashboard() {
 
   const summary = mockBudgetData[monthYear];
 
+
+  const getSumaryBasedSubtitle = (savingRate) => {
+    if (savingRate > 40) {
+      return "Świetna robota";
+    }
+    else if (savingRate > 20) {
+      return "Nieźle";
+    }
+    else if (savingRate > 10) {
+      return "Słabo ci poszło";
+    }
+  }
+
   return (
     <div className="container">
       <div className="page-header">
@@ -47,23 +60,25 @@ function Dashboard() {
             <StatCard
               title="Przychody"
               value={formatCurrency(summary.totalIncome)}
-              subtitle={`${summary.transactionCount} transakcji`}
+              subtitle={getSumaryBasedSubtitle(summary.savingsRate)}
               variant="income"
             />
             <StatCard
               title="Wydatki"
               value={formatCurrency(summary.totalExpenses)}
+              subtitle={getSumaryBasedSubtitle(summary.savingsRate)}
               variant="expense"
             />
             <StatCard
               title="Bilans"
               value={formatCurrency(summary.net)}
+              subtitle={getSumaryBasedSubtitle(summary.savingsRate)}
               variant={summary.net >= 0 ? 'income' : 'expense'}
             />
             <StatCard
               title="Oszczędności"
               value={`${summary.savingsRate.toFixed(1)}%`}
-              subtitle={summary.net >= 0 ? 'Świetna robota! 🎉' : 'Nie poddawaj się! 💪'}
+              subtitle={getSumaryBasedSubtitle(summary.savingsRate)}
             />
           </div>
 
