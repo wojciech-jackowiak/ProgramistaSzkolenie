@@ -16,6 +16,25 @@ function formatMonthYear(monthYear) {
   return date.toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
 }
 
+function getMessage(num)  {
+  if(num <= 20){
+    return "looser";
+  }
+  if(num <= 40){
+    return "staraj sie";
+  }
+  if(num <= 60){
+    return "srednie";
+  }
+  if(num <= 80){
+    return "dobra robota";
+  }
+  if(num <= 100){
+    return "gitara";
+  }
+  return "";
+}
+
 function Dashboard() {
   const [monthYear, setMonthYear] = useState('2025-04');
 
@@ -63,7 +82,8 @@ function Dashboard() {
             <StatCard
               title="Oszczędności"
               value={`${summary.savingsRate.toFixed(1)}%`}
-              subtitle={summary.net >= 0 ? 'Świetna robota! 🎉' : 'Nie poddawaj się! 💪'}
+              //subtitle={summary.net >= 0 ? 'Świetna robota! 🎉' : 'Nie poddawaj się! 💪'}
+              subtitle={getMessage(summary.savingsRate)}
             />
           </div>
 
