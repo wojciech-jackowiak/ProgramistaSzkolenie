@@ -10,6 +10,13 @@ function formatCurrency(amount) {
   }).format(amount);
 }
 
+function GetSummary(savingsRate) {
+  if (savingsRate < 10) return 'Słabo';
+  if (savingsRate > 10  && savingsRate < 25) return 'Nieźle';
+  if (savingsRate > 25 && savingsRate < 40) return 'Dobrze!';
+  if (savingsRate > 40) return 'Świetna robota!';
+}
+
 function formatMonthYear(monthYear) {
   const [year, month] = monthYear.split('-');
   const date = new Date(parseInt(year), parseInt(month) - 1);
@@ -63,7 +70,7 @@ function Dashboard() {
             <StatCard
               title="Oszczędności"
               value={`${summary.savingsRate.toFixed(1)}%`}
-              subtitle={summary.net >= 0 ? 'Świetna robota! 🎉' : 'Nie poddawaj się! 💪'}
+              subtitle={GetSummary(summary.savingsRate)}
             />
           </div>
 
