@@ -4,7 +4,7 @@
 [![Languages](https://img.shields.io/badge/CSS-26.8%25-purple)](https://github.com/Yunkeq/ProgramistaSzkolenie)
 [![Languages](https://img.shields.io/badge/HTML-1.7%25-orange)](https://github.com/Yunkeq/ProgramistaSzkolenie)
 
-> **my fork**
+> **Budget tracker System UI**
 
 ---
 
