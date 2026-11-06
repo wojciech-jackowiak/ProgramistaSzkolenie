@@ -14,12 +14,6 @@
 This repository was used during a masterclass, where I was taught various programming skills by a senior developer.  
 It is a fork, allowing me to practice, experiment, and learn software development concepts under expert guidance.
 
-## Language Composition
-
-- JavaScript: **71.5%**
-- CSS: **26.8%**
-- HTML: **1.7%**
-
 ## Features
 
 - Dynamic and interactive front-end components (JavaScript)
